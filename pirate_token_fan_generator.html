@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b1b">
+<title>Pirate Token Generator — Fan-made concept</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#080b1b;--panel:#10152d;--purple:#8c39ff;--cyan:#35d9ff;--gold:#ffc52e;--muted:#aab2d0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 72% 28%,#293c78 0,transparent 38%),radial-gradient(ellipse at 14% 80%,#27145d 0,transparent 42%),linear-gradient(130deg,#080b1b,#10132b 58%,#090b1a);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:linear-gradient(115deg,transparent 48%,#ffffff0b 49%,transparent 50%),radial-gradient(#9bbaff 1px,transparent 1px);background-size:100% 100%,38px 38px;mask-image:linear-gradient(90deg,black,transparent)}
+header{height:72px;border-bottom:1px solid #ffffff20;background:#070a18c9;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,76px);position:relative;z-index:2}
+.brand{font:900 27px 'Barlow Condensed',sans-serif;letter-spacing:1.5px}.brand span{color:var(--cyan)}nav{display:flex;gap:32px;color:#b9c0d8;font-size:12px;font-weight:800;letter-spacing:1.5px}nav a{color:inherit;text-decoration:none}nav a:first-child{color:#fff}
+.shell{max-width:1180px;margin:0 auto;padding:70px 28px 38px;position:relative;z-index:1}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;font-weight:800}.hero{display:grid;grid-template-columns:1fr .9fr;gap:50px;align-items:center;min-height:570px}
+h1{font:900 clamp(58px,8vw,98px)/.86 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:-1px;margin:18px 0 20px;text-shadow:0 8px 34px #0008}h1 em{font-style:normal;color:#a65bff;display:block;text-shadow:0 0 35px #8c39ff70}
+.sub{color:#c1c9e4;max-width:490px;line-height:1.7;font-size:15px}.formbox{margin-top:34px;max-width:490px}.label{display:block;font-size:11px;font-weight:800;letter-spacing:1.7px;color:#c5cce4;margin:0 0 10px}
+input{width:100%;height:58px;border:1px solid #6476b8;background:#0c122b;color:white;border-radius:9px;padding:0 18px;font-size:16px;outline:none;box-shadow:inset 0 0 18px #0005;transition:.2s}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35d9ff20}
+button{font:800 14px Inter,Arial;letter-spacing:.8px;border:0;border-radius:9px;cursor:pointer;transition:transform .18s,filter .18s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:active{transform:translateY(0)}
+.primary{height:60px;width:100%;margin-top:14px;color:#17101f;background:linear-gradient(100deg,#ffdb55,#ffad21);box-shadow:0 8px 28px #ffae2440;border:1px solid #ffe58b}
+.fine{font-size:11px;color:#9da8ca;line-height:1.6;margin-top:15px}.fine strong{color:#ffd66b}
+.art{height:490px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:360px;height:360px;border-radius:50%;background:#813bff30;filter:blur(70px);animation:pulse 4s ease-in-out infinite}.orb{position:absolute;width:310px;height:310px;border:1px solid #6f8dff50;border-radius:50%;box-shadow:0 0 70px #683dff40,inset 0 0 70px #35d9ff12;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #35d9ff40;border-radius:50%;inset:24px}.orb:after{inset:52px;border-color:#b36cff45}
+.coin{width:min(310px,75vw);position:relative;z-index:1;filter:drop-shadow(0 22px 35px #000b);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px) rotate(2deg)}}@keyframes pulse{50%{opacity:.55;transform:scale(1.12)}}@keyframes spin{to{transform:rotate(360deg)}}
+.art-caption{position:absolute;bottom:16px;text-align:center;color:#aab4d7;font-size:11px;letter-spacing:2px;font-weight:800}
+footer{border-top:1px solid #ffffff1c;padding:22px 20px;text-align:center;color:#98a2c4;font-size:11px;line-height:1.7;position:relative;z-index:1}footer b{color:#ffd66b}
+.hidden{display:none!important}
+.results{max-width:790px;margin:0 auto;text-align:center;padding:10px 0 30px;animation:appear .45s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.result-card{margin:28px auto 0;padding:34px 32px 28px;border:1px solid #8d4cff;border-radius:18px;background:linear-gradient(145deg,#141934f2,#0b1027f5);box-shadow:0 0 0 1px #35d9ff20,0 25px 80px #0008,0 0 65px #7837ff20;max-width:680px}
+.success{display:inline-flex;align-items:center;gap:9px;color:#9dffca;font-size:11px;letter-spacing:2px;font-weight:800}.success i{font-style:normal;border:1px solid #57d99a;border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.results h2{font:900 52px 'Barlow Condensed',sans-serif;margin:10px 0 4px}.results .desc{color:#aeb8d9;font-size:13px}.coin-small{width:220px;max-width:70%;margin:15px auto 5px;display:block;filter:drop-shadow(0 12px 25px #ffb82d40)}
+.player{margin:8px 0 3px;color:#8e9abd;font-size:10px;letter-spacing:2px;font-weight:800}.username{font-size:22px;font-weight:800}.tokenid{display:inline-block;margin:16px 0 22px;padding:11px 18px;border:1px solid #7441bc;background:#29154c;border-radius:7px;color:#e4c9ff;font:700 13px monospace;letter-spacing:1px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.actions button{padding:15px 19px;min-height:48px}.copy{background:#2a8cff;color:white}.again{background:linear-gradient(100deg,#a849ff,#6730d6);color:white}.back{background:#171d37;border:1px solid #59678f;color:white}
+.notice{margin:18px auto 0;padding:12px;border:1px solid #6d4b9e;background:#21133b;border-radius:7px;color:#d4baff;font-size:11px;line-height:1.5;max-width:570px}
+.loader{margin-top:25px;padding:16px;border:1px solid #53649c;background:#0d1430;border-radius:10px;display:flex;align-items:center;gap:15px;max-width:490px;color:#cbd4f0;font-size:12px}
+.spinner{width:35px;height:35px;border:4px solid #28345f;border-top-color:#35d9ff;border-right-color:#9d4dff;border-radius:50%;animation:spin .8s linear infinite;flex:none}
+@media(max-width:800px){nav{gap:13px;font-size:10px}.hero{grid-template-columns:1fr;gap:10px;padding-top:20px}.shell{padding-top:42px}.art{height:350px;grid-row:1}.art .orb{width:245px;height:245px}.coin{width:225px}h1{font-size:68px}.art-caption{bottom:0}.result-card{padding:25px 16px}.results h2{font-size:42px}}
+@media(max-width:430px){header{padding:0 15px}.brand{font-size:22px}nav a:nth-child(n+3){display:none}.shell{padding-left:19px;padding-right:19px}.art{height:290px}}
+</style>
+</head>
+<body>
+<header><div class="brand">ISLAND<span> / </span>LOOT</div><nav><a href="#" id="homeNav">HOME</a><a href="#about">ABOUT</a><a href="#disclaimer">FAN PROJECT</a></nav></header>
+<main class="shell">
+<section id="home" class="hero">
+ <div>
+  <div class="eyebrow">✦ COMMUNITY FAN CONCEPT</div>
+  <h1>PIRATE TOKEN <em>GENERATOR</em></h1>
+  <p class="sub">Claim the look of a legendary island reward. Enter your player name and create a one-of-a-kind fictional Pirate Token for fun.</p>
+  <div class="formbox">
+   <label class="label" for="username">PLAYER USERNAME</label>
+   <input id="username" maxlength="24" autocomplete="off" placeholder="Enter your Fortnite username">
+   <div class="fine" id="autoHint">Your fictional token will generate automatically after you enter your username.</div>
+   <div class="loader hidden" id="loader"><div class="spinner"></div><div><b>Forging your Pirate Token…</b><br><span style="color:#929fca">Adding a little island magic. Please wait.</span></div></div>
+   <p class="fine">This is a <strong>fan-made experience</strong>. Tokens are fictional collectibles only and cannot be redeemed, transferred, or used in Fortnite or through Epic Games.</p>
+  </div>
+ </div>
+ <div class="art">
+  <div class="halo"></div><div class="orb"></div>
+  <svg class="coin" viewBox="0 0 320 320" role="img" aria-label="Fictional gold pirate coin with skull and crossed swords">
+   <defs><radialGradient id="gold"><stop stop-color="#fff0a6"/><stop offset=".48" stop-color="#d98a22"/><stop offset=".78" stop-color="#8b4a17"/><stop offset="1" stop-color="#f6c45a"/></radialGradient><linearGradient id="rim" x2="1" y2="1"><stop stop-color="#fff1a0"/><stop offset=".35" stop-color="#a65c1b"/><stop offset=".7" stop-color="#f8c45d"/><stop offset="1" stop-color="#784018"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="4"/></filter></defs>
+   <circle cx="160" cy="165" r="148" fill="#ffc34d" opacity=".18" filter="url(#shadow)"/><circle cx="160" cy="160" r="144" fill="url(#rim)" stroke="#ffe49a" stroke-width="4"/><circle cx="160" cy="160" r="130" fill="#75401c" stroke="#5d2e12" stroke-width="5"/><circle cx="160" cy="160" r="117" fill="url(#gold)" stroke="#f7d27a" stroke-width="4"/><circle cx="160" cy="160" r="102" fill="#49301f" stroke="#eab454" stroke-width="4"/>
+   <g fill="#ffd879" stroke="#704018" stroke-width="2"><circle cx="160" cy="27" r="5"/><circle cx="160" cy="293" r="5"/><circle cx="27" cy="160" r="5"/><circle cx="293" cy="160" r="5"/><circle cx="66" cy="66" r="5"/><circle cx="254" cy="66" r="5"/><circle cx="66" cy="254" r="5"/><circle cx="254" cy="254" r="5"/></g>
+   <g stroke="#d79b43" stroke-width="9" stroke-linecap="round" fill="none"><path d="M83 216L236 103M87 103l149 113"/></g><g stroke="#ffe09a" stroke-width="3" stroke-linecap="round" fill="none"><path d="M83 216L236 103M87 103l149 113"/></g>
+   <g fill="#f6d58a" stroke="#4b2b19" stroke-width="3"><path d="M119 114q-8-23 10-35l8-19 13 13 18-5 9 16q24 10 18 38l-8 48q-13 25-37 25t-38-25z"/><path d="M119 89q-8-24 15-32l7 14 18-13 8 17q20 2 24 25l-20-9-17 6-16-9z"/></g>
+   <path d="M137 120l12 2-3 15h-12zM172 120l12 2-3 15h-12z" fill="#34251d"/><path d="M158 134l-10 26h22z" fill="#34251d"/><path d="M139 174q21 15 42 0" fill="none" stroke="#34251d" stroke-width="5" stroke-linecap="round"/><path d="M141 176v13m12-10v14m13-14v14m12-17v13" stroke="#34251d" stroke-width="3"/>
+   <path d="M105 227l-12 14m-2-16 16 16M217 227l12 14m2-16-16 16" stroke="#ffe09a" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <div class="art-caption">A FICTIONAL ISLAND COLLECTIBLE · FAN-MADE</div>
+ </div>
+</section>
+<section id="results" class="results hidden">
+ <div class="success"><i>✓</i> TOKEN CREATED · FAN-MADE ITEM</div>
+ <h2>YOUR LOOT IS READY</h2><p class="desc">A little treasure for your collection screen.</p>
+ <div class="result-card">
+  <svg class="coin-small" viewBox="0 0 320 320" role="img" aria-label="Fictional Pirate Token coin"><use href="#coinGraphic"/></svg>
+  <div class="player">GENERATED FOR</div><div class="username" id="resultName"></div>
+  <div class="tokenid" id="tokenId"></div>
+  <div class="actions"><button class="copy" id="copy">▢ &nbsp; COPY TOKEN ID</button><button class="again" id="again">↻ &nbsp; GENERATE ANOTHER</button><button class="back" id="back">⌂ &nbsp; BACK TO HOME</button></div>
+  <div class="notice">ⓘ This Pirate Token is a fictional fan-made item. It has no redemption value and cannot be redeemed through Epic Games or used in Fortnite.</div>
+ </div>
+</section>
+</main>
+<footer id="disclaimer">FAN-MADE CONCEPT ONLY · NOT AFFILIATED WITH, ENDORSED BY, OR SPONSORED BY EPIC GAMES.<br>Fortnite is a trademark of Epic Games, Inc. This demo does not generate real game currency, rewards, or redeemable codes.</footer>
+<!-- Reusable coin artwork for the result screen -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="coinGraphic" viewBox="0 0 320 320"><circle cx="160" cy="160" r="144" fill="#d99a35" stroke="#ffe49a" stroke-width="5"/><circle cx="160" cy="160" r="126" fill="#75401c" stroke="#f5c765" stroke-width="8"/><circle cx="160" cy="160" r="108" fill="#4b3020" stroke="#eab454" stroke-width="4"/><g fill="#f6d58a" stroke="#4b2b19" stroke-width="3"><path d="M119 114q-8-23 10-35l8-19 13 13 18-5 9 16q24 10 18 38l-8 48q-13 25-37 25t-38-25z"/><path d="M119 89q-8-24 15-32l7 14 18-13 8 17q20 2 24 25l-20-9-17 6-16-9z"/></g><path d="M137 120l12 2-3 15h-12zm35 0l12 2-3 15h-12zM158 134l-10 26h22z" fill="#34251d"/><path d="M139 174q21 15 42 0" fill="none" stroke="#34251d" stroke-width="5"/><path d="M83 216L236 103M87 103l149 113" stroke="#e4b45b" stroke-width="9" stroke-linecap="round"/></symbol></svg>
+<script>
+const $=id=>document.getElementById(id);
+let currentToken='';
+function makeToken(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='PIRATE-';for(let i=0;i<12;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
+function generate(){
+ const name=$('username').value.trim();
+ if(!name){$('username').focus();$('username').style.borderColor='#ff6b77';return;}
+ $('username').style.borderColor='';$('loader').classList.remove('hidden');
+ setTimeout(()=>{currentToken=makeToken();$('resultName').textContent=name;$('tokenId').textContent=currentToken;$('home').classList.add('hidden');$('results').classList.remove('hidden');$('loader').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'});},1900);
+}
+$('again').addEventListener('click',()=>{ $('results').classList.add('hidden');$('home').classList.remove('hidden');generate();});$('back').addEventListener('click',()=>{$('results').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});});
+$('homeNav').addEventListener('click',e=>{e.preventDefault();$('results').classList.add('hidden');$('home').classList.remove('hidden');});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(currentToken);$('copy').textContent='✓  COPIED';setTimeout(()=>$('copy').textContent='▢  COPY TOKEN ID',1400);}catch(e){$('copy').textContent='SELECT TOKEN ID ABOVE';}});
+let typingTimer;
+$('username').addEventListener('input',()=>{
+ clearTimeout(typingTimer);
+ $('loader').classList.add('hidden');
+ $('results').classList.add('hidden');
+ $('home').classList.remove('hidden');
+ const value=$('username').value.trim();
+ if(!value){$('autoHint').textContent='Your fictional token will generate automatically after you enter your username.';return;}
+ $('autoHint').textContent='Generating your fictional fan token…';
+ typingTimer=setTimeout(generate,850);
+});
+</script>
+</body></html>
